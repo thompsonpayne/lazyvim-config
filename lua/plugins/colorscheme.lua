@@ -1,5 +1,7 @@
 -- Options: "vscode", "kanagawa-dragon", "tokyonight", "ayu-dark"
 local default_scheme = "kanagawa-dragon"
+-- local default_scheme = "vague"
+-- local default_scheme = "kanso-zen"
 
 return {
   -- ==========================================================================
@@ -64,7 +66,10 @@ return {
       vim.api.nvim_set_hl(0, "Visual", { bg = "#3A506B" })
     end,
   },
-
+  {
+    "webhooked/kanso.nvim",
+    lazy = true,
+  },
   -- ==========================================================================
   -- 5. CONFIGURE LAZYVIM TO USE THE SELECTION
   -- ==========================================================================

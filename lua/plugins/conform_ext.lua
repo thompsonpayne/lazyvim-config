@@ -16,6 +16,7 @@ return {
 
         -- Add explicit JSON formatting - use jq for pure JSON, prettier for JSONC
         javascript = { "biome-check" },
+        css = { "biome-check" },
         typescript = { "biome-check" },
         javascriptreact = { "biome-check" },
         typescriptreact = { "biome-check" },
@@ -37,6 +38,12 @@ return {
         },
         ["biome"] = {
           require_cwd = false,
+          prepend_args = {
+            "--indent-style",
+            "space",
+            "--indent-width",
+            "2",
+          },
         },
       },
     },

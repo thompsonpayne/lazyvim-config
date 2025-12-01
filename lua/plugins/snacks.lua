@@ -7,6 +7,12 @@ return {
       -- fps = 120,
       enabled = true,
     },
+    lazygit = {
+      win = {
+        border = "rounded", -- This forces the border to appear
+        -- You can also add: style = "lazygit",
+      },
+    },
     terminal = {
       win = {
         position = "float",
@@ -30,6 +36,7 @@ return {
           ignored = true,
           follow = true,
           exclude = {
+            "**/.zig-cache/*",
             "**/.git/*",
             "**/target/*",
             "**/node_modules/*",
