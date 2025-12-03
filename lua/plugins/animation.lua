@@ -53,7 +53,7 @@ return {
 
         -- Undo operation animation
         undo = {
-          enabled = true,
+          enabled = vim.g.neovide or false,
           default_animation = {
             name = "fade",
             settings = {
@@ -67,7 +67,7 @@ return {
 
         -- Redo operation animation
         redo = {
-          enabled = true,
+          enabled = vim.g.neovide or false,
           default_animation = {
             name = "fade",
             settings = {
