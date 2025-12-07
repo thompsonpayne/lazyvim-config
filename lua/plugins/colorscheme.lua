@@ -1,6 +1,7 @@
 -- Options: "vscode", "kanagawa-dragon", "tokyonight", "ayu-dark"
-local default_scheme = "kanagawa-dragon"
--- local default_scheme = "vague"
+-- local default_scheme = "kanagawa-dragon"
+-- local default_scheme = "cyberdream"
+local default_scheme = "tokyonight"
 -- local default_scheme = "kanso-zen"
 
 return {
@@ -32,15 +33,15 @@ return {
     lazy = true,
     opts = {
       style = "night",
-      on_colors = function(colors)
-        colors.border = "#5C6370"
-        -- colors.bg = "#0C0F12"
-      end,
-      on_highlights = function(hl)
-        hl.WinSeparator = { fg = "#2f3846", bg = "NONE" }
-        hl.Visual = { bg = "#2f3e76" }
-        return hl
-      end,
+      -- on_colors = function(colors)
+      --   colors.border = "#5C6370"
+      --   -- colors.bg = "#0C0F12"
+      -- end,
+      -- on_highlights = function(hl)
+      --   hl.WinSeparator = { fg = "#2f3846", bg = "NONE" }
+      --   hl.Visual = { bg = "#2f3e76" }
+      --   return hl
+      -- end,
     },
   },
 
@@ -70,9 +71,16 @@ return {
     "webhooked/kanso.nvim",
     lazy = true,
   },
-  -- ==========================================================================
-  -- 5. CONFIGURE LAZYVIM TO USE THE SELECTION
-  -- ==========================================================================
+  {
+    "scottmckendry/cyberdream.nvim",
+    lazy = true,
+    opts = {
+      variant = "dark", -- use "light" for the light variant. Also accepts "auto" to set dark or light colors based on the current value of `vim.o.background`
+
+      -- Enable transparent background
+      -- transparent = false,
+    },
+  },
   {
     "LazyVim/LazyVim",
     opts = {

@@ -1,6 +1,7 @@
 return {
   "rachartier/tiny-glimmer.nvim",
   event = "VeryLazy",
+  enabled = false,
   priority = 10, -- Low priority to catch other plugins' keybindings
   config = function()
     require("tiny-glimmer").setup({
@@ -53,7 +54,7 @@ return {
 
         -- Undo operation animation
         undo = {
-          enabled = vim.g.neovide or false,
+          enabled = false,
           default_animation = {
             name = "fade",
             settings = {
@@ -67,7 +68,7 @@ return {
 
         -- Redo operation animation
         redo = {
-          enabled = vim.g.neovide or false,
+          enabled = false,
           default_animation = {
             name = "fade",
             settings = {
