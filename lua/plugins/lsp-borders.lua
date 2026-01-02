@@ -10,17 +10,17 @@ return {
   },
 
   -- Add borders to nvim-cmp completion menu
-  {
-    "hrsh7th/nvim-cmp",
-    opts = function(_, opts)
-      local cmp = require("cmp")
-      opts.window = {
-        completion = cmp.config.window.bordered(),
-        documentation = cmp.config.window.bordered(),
-      }
-      return opts
-    end,
-  },
+  -- {
+  --   "hrsh7th/nvim-cmp",
+  --   opts = function(_, opts)
+  --     local cmp = require("cmp")
+  --     opts.window = {
+  --       completion = cmp.config.window.bordered(),
+  --       documentation = cmp.config.window.bordered(),
+  --     }
+  --     return opts
+  --   end,
+  -- },
   {
     "neovim/nvim-lspconfig",
     opts = {

@@ -2,6 +2,12 @@
 return {
   "folke/snacks.nvim",
   opts = {
+    scroll = {
+      enabled = false,
+    },
+    indent = {
+      enabled = false,
+    },
     animate = {
       -- Set animation fps to 120
       -- fps = 120,

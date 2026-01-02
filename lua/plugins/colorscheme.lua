@@ -70,6 +70,9 @@ return {
   {
     "webhooked/kanso.nvim",
     lazy = true,
+    opts = {
+      foreground = "saturated",
+    },
   },
   {
     "scottmckendry/cyberdream.nvim",
