@@ -27,8 +27,11 @@ return {
       completion = {
         menu = { border = "rounded" },
         documentation = { window = { border = "rounded" } },
+
+        ghost_text = { enabled = false },
       },
 
+      fuzzy = { implementation = "prefer_rust_with_warning" },
       signature = { window = { border = "rounded" } },
 
       cmdline = {
@@ -37,10 +40,10 @@ return {
       },
     },
   },
-  {
-    "saghen/blink.indent",
-    --- @module 'blink.indent'
-    --- @type blink.indent.Config
-    -- opts = {},
-  },
+  -- {
+  --   "saghen/blink.indent",
+  --   --- @module 'blink.indent'
+  --   --- @type blink.indent.Config
+  --   -- opts = {},
+  -- },
 }

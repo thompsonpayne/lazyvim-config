@@ -1,7 +1,8 @@
 -- Options: "vscode", "kanagawa-dragon", "tokyonight", "ayu-dark"
+-- local default_scheme = "tokyonight-moon"
 -- local default_scheme = "kanagawa-dragon"
--- local default_scheme = "cyberdream"
-local default_scheme = "tokyonight"
+local default_scheme = "arctic"
+-- local default_scheme = "catppuccin-mocha"
 -- local default_scheme = "kanso-zen"
 
 return {
@@ -15,14 +16,36 @@ return {
       style = "dark",
     },
   },
-
+  {
+    "rockyzhang24/arctic.nvim",
+    branch = "v2",
+    dependencies = { "rktjmp/lush.nvim" },
+  },
   -- ==========================================================================
   -- 2. KANAGAWA THEME
   -- ==========================================================================
   {
     "rebelot/kanagawa.nvim",
     lazy = true,
-    opts = {},
+    opts = {
+      colors = {
+        theme = {
+          all = {
+            ui = {
+              bg_gutter = "#131314",
+            },
+          },
+        },
+      },
+      overrides = function(colors)
+        return {
+          Normal = { bg = "#131314" },
+          -- NormalFloat = { bg = "#1a1b26" },
+          -- WinSeparator = { fg = "#2f3846", bg = "NONE" },
+          -- Visual = { bg = "#2f3e76" },
+        }
+      end,
+    },
   },
 
   -- ==========================================================================
@@ -32,10 +55,9 @@ return {
     "folke/tokyonight.nvim",
     lazy = true,
     opts = {
-      style = "night",
+      style = "moon",
       -- on_colors = function(colors)
-      --   colors.border = "#5C6370"
-      --   -- colors.bg = "#0C0F12"
+      --   colors.bg = "#1a1b26"
       -- end,
       -- on_highlights = function(hl)
       --   hl.WinSeparator = { fg = "#2f3846", bg = "NONE" }
@@ -54,13 +76,13 @@ return {
     config = function()
       require("ayu").setup({
         mirage = false,
-        overrides = {
-          TelescopeSelection = { bg = "#3A506B", fg = "#FFFFFF" },
-          TelescopeMatching = { fg = "#FFD580", bold = true },
-          MiniPickPath = { fg = "#9DA5B4" },
-          LineNr = { fg = "#A0A0A0" },
-          CursorLineNr = { fg = "#FFD580", bold = true },
-        },
+        -- overrides = {
+        --   TelescopeSelection = { bg = "#3A506B", fg = "#FFFFFF" },
+        --   TelescopeMatching = { fg = "#FFD580", bold = true },
+        --   MiniPickPath = { fg = "#9DA5B4" },
+        --   LineNr = { fg = "#A0A0A0" },
+        --   CursorLineNr = { fg = "#FFD580", bold = true },
+        -- },
       })
       -- Note: We removed vim.cmd("colorscheme...") from here
       -- so it doesn't conflict with the logic below.
@@ -82,6 +104,13 @@ return {
 
       -- Enable transparent background
       -- transparent = false,
+    },
+  },
+  {
+    "serhez/teide.nvim",
+    lazy = true,
+    opts = {
+      style = "darker",
     },
   },
   {

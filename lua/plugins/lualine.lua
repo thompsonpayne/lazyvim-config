@@ -8,9 +8,9 @@ return {
       end
       local session = session_manager.current_session_name
       if session then
-        return "󰀻 " .. vim.fn.fnamemodify(session, ":t:r")
+        return "  " .. vim.fn.fnamemodify(session, ":t:r")
       end
-      return "󰀻 " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
+      return "  " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
     end
 
     -- move mode indicator after project name if you prefer:

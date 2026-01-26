@@ -6,12 +6,14 @@ return {
       enabled = false,
     },
     indent = {
-      enabled = false,
+      enabled = true,
     },
     animate = {
-      -- Set animation fps to 120
-      -- fps = 120,
-      enabled = true,
+      -- Animations are nice, but they can add input/UI latency.
+      -- Controlled via `vim.g.snacks_animate` (set in `lua/config/options.lua`).
+      enabled = false,
+      -- If you enable animations, keeping FPS lower helps.
+      -- fps = 60,
     },
     lazygit = {
       win = {
