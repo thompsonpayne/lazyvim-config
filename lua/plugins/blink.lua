@@ -38,6 +38,9 @@ return {
         keymap = { preset = "inherit" },
         completion = { menu = { auto_show = true } },
       },
+
+      -- Configure LSP as a source
+      keymap = { preset = "enter" },
     },
   },
   -- {

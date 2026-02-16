@@ -6,13 +6,16 @@ return {
     "stevearc/conform.nvim",
     cmd = { "ConformInfo" },
     opts = {
-      -- for filetype "liquid", use prettier as formatter
       formatters_by_ft = {
-        ["liquid"] = { "prettier" },
+        ["liquid"] = { "prettierd" },
         -- you might also want to format HTML inside .liquid or other related types:
-        ["html"] = { "biome-check" },
+        ["html"] = { "prettierd" },
 
         templ = { "templ" },
+
+        -- Use clang-format instead of clangd LSP for C/C++
+        c = { "clang-format" },
+        cpp = { "clang-format" },
 
         -- Add explicit JSON formatting - use jq for pure JSON, prettier for JSONC
         javascript = { "biome-check" },
@@ -23,6 +26,8 @@ return {
         json = { "biome-check" },
         jsonc = { "biome-check" },
         vue = { "prettierd" },
+
+        java = { "google-java-format" },
       },
       formatters = {
         -- jq for JSON formatting
@@ -37,14 +42,12 @@ return {
           command = "npx",
           args = { "prettier", "--stdin-filepath", "$FILENAME" },
         },
-        ["biome"] = {
-          require_cwd = false,
-          prepend_args = {
-            "--indent-style",
-            "space",
-            "--indent-width",
-            "2",
-          },
+
+        -- Configuration for clang-format
+        ["clang-format"] = {
+          command = "clang-format",
+          args = { "--assume-filename", "$FILENAME" },
+          stdin = true,
         },
       },
     },

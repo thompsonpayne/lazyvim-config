@@ -45,22 +45,22 @@ if vim.g.neovide then
   vim.g.neovide_text_gamma = 0.0
   vim.g.neovide_text_contrast = 0.5
   -- 🖋️ Font
-  -- vim.o.guifont = "JetBrainsMono Nerd Font:h15" -- adjust size as you like
-  vim.o.guifont = "Iosevka Nerd Font:h16" -- adjust size as you like
+  vim.o.guifont = "JetBrainsMono Nerd Font:h15" -- adjust size as you like
+  -- vim.o.guifont = "Iosevka Nerd Font:h16" -- adjust size as you like
 
   -- 🎯 Cursor
   -- vim.g.neovide_cursor_smooth_blink = true
 
-  -- vim.g.neovide_cursor_animation_length = 0.045 -- smoother but snappy
-  -- vim.g.neovide_cursor_short_animation_length = 0.015
+  vim.g.neovide_cursor_animation_length = 0.045 -- smoother but snappy
+  vim.g.neovide_cursor_short_animation_length = 0.015
   vim.g.neovide_position_animation_length = 0
-  vim.g.neovide_cursor_animation_length = 0.00
-  vim.g.neovide_cursor_trail_size = 0
-  vim.g.neovide_cursor_animate_in_insert_mode = false
-  vim.g.neovide_cursor_animate_command_line = false
+  -- vim.g.neovide_cursor_animation_length = 0.00
+  -- vim.g.neovide_cursor_trail_size = 0
+  vim.g.neovide_cursor_animate_in_insert_mode = true
+  vim.g.neovide_cursor_animate_command_line = true
   vim.g.neovide_scroll_animation_far_lines = 0
-  vim.g.neovide_scroll_animation_length = 0.00
-  -- vim.g.neovide_cursor_trail_size = 0.8
+  vim.g.neovide_scroll_animation_length = 0.015
+  vim.g.neovide_cursor_trail_size = 0.8
   -- vim.g.neovide_cursor_antialiasing = true
 
   -- ⚡ Performance

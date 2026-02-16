@@ -1,11 +1,24 @@
 -- Options: "vscode", "kanagawa-dragon", "tokyonight", "ayu-dark"
 -- local default_scheme = "tokyonight-moon"
 -- local default_scheme = "kanagawa-dragon"
-local default_scheme = "arctic"
--- local default_scheme = "catppuccin-mocha"
+-- local default_scheme = "nordic"
+local default_scheme = "catppuccin-mocha"
 -- local default_scheme = "kanso-zen"
 
 return {
+  {
+    "oskarnurm/koda.nvim",
+    lazy = true, -- make sure we load this during startup if it is your main colorscheme
+    config = function()
+      require("koda").setup({ transparent = true })
+      vim.cmd("colorscheme koda")
+    end,
+  },
+  {
+    "AlexvZyl/nordic.nvim",
+    lazy = true,
+    opts = {},
+  },
   -- ==========================================================================
   -- 1. VSCODE THEME
   -- ==========================================================================
