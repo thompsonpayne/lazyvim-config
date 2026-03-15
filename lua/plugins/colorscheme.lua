@@ -6,6 +6,7 @@ local default_scheme = "catppuccin-mocha"
 -- local default_scheme = "kanso-zen"
 
 return {
+  { "rose-pine/neovim", name = "rose-pine", lazy = true },
   {
     "oskarnurm/koda.nvim",
     lazy = true, -- make sure we load this during startup if it is your main colorscheme

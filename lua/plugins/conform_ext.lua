@@ -26,6 +26,7 @@ return {
         json = { "biome-check" },
         jsonc = { "biome-check" },
         vue = { "prettierd" },
+        svelte = { "prettierd" },
 
         java = { "google-java-format" },
       },

@@ -24,6 +24,7 @@ return {
       "~/study/zig/*",
       "~/study/js/*",
       "~/study/java/*",
+      "~/study/Rust/*",
     },
     picker = {
       type = "snacks", -- "telescope", "fzf-lua", or "snacks"

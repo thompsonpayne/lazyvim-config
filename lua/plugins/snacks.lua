@@ -44,6 +44,8 @@ return {
           ignored = true,
           follow = true,
           exclude = {
+            "**/build/*",
+            "**/.cache/*",
             "**/.zig-cache/*",
             "**/.git/*",
             "**/target/*",

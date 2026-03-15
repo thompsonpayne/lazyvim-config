@@ -23,13 +23,13 @@ return {
   -- },
   {
     "neovim/nvim-lspconfig",
-    opts = {
-      diagnostics = {
-        float = {
-          border = "rounded", -- Can be "rounded", "single", "double", "solid"
-        },
-      },
-    },
+    opts = function(_, opts)
+      opts.diagnostics = opts.diagnostics or {}
+      opts.diagnostics.float = vim.tbl_extend("force", opts.diagnostics.float or {}, {
+        border = "rounded",
+      })
+      opts.servers = opts.servers or {}
+    end,
   },
   -- {
   --   "saghen/blink.cmp",

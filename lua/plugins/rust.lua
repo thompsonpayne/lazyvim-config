@@ -6,6 +6,9 @@ return {
         default_settings = {
           -- rust-analyzer language server configuration
           ["rust-analyzer"] = {
+            cargo = {
+              target = "wasm32-unknown-unknown",
+            },
             procMacro = {
               enable = true,
               attributes = {
