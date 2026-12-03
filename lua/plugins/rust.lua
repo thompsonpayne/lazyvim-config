@@ -3,12 +3,14 @@ return {
     "mrcjkb/rustaceanvim",
     opts = {
       server = {
-        default_settings = {
+        -- `settings` is merged over rustaceanvim's defaults; `default_settings`
+        -- would replace the base table. Do NOT force a cargo target here: a
+        -- global `wasm32-unknown-unknown` makes rust-analyzer cfg out every
+        -- `#[cfg(target_os = "linux")]` module, hiding all real diagnostics.
+        -- Scope a target per project from a settings function if needed.
+        settings = {
           -- rust-analyzer language server configuration
           ["rust-analyzer"] = {
-            cargo = {
-              target = "wasm32-unknown-unknown",
-            },
             procMacro = {
               enable = true,
               attributes = {

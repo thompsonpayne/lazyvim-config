@@ -1,6 +1,7 @@
 return {
   {
     "ibhagwan/fzf-lua",
+    lazy = true,
 
     -- usage: use opts function to extend the default config carefully
     opts = function(_, opts)

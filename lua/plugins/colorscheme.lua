@@ -1,11 +1,35 @@
 -- Options: "vscode", "kanagawa-dragon", "tokyonight", "ayu-dark"
 -- local default_scheme = "tokyonight-moon"
--- local default_scheme = "kanagawa-dragon"
--- local default_scheme = "nordic"
-local default_scheme = "catppuccin-mocha"
--- local default_scheme = "kanso-zen"
+local default_scheme = "kanagawa-dragon"
+-- local default_scheme = "catppuccin-mocha"
+-- local default_scheme = "koda-dark"
 
 return {
+  -- lazy.nvim
+  {
+    "HiPhish/rainbow-delimiters.nvim",
+  },
+  {
+    "kungfusheep/mfd.nvim",
+    lazy = true,
+    config = function()
+      require("mfd").setup({
+        bright_comments = true, -- increase comment visibility (default: false)
+      })
+      vim.cmd("colorscheme mfd-lumon")
+    end,
+  },
+  -- Or with configuration
+  {
+    "projekt0n/github-nvim-theme",
+    name = "github-theme",
+    lazy = true,
+    config = function()
+      require("github-theme").setup({})
+
+      vim.cmd("colorscheme github_dark")
+    end,
+  },
   { "rose-pine/neovim", name = "rose-pine", lazy = true },
   {
     "oskarnurm/koda.nvim",

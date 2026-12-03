@@ -16,6 +16,19 @@ return {
     -- move mode indicator after project name if you prefer:
     opts.sections.lualine_a = { get_project_name, "mode" }
 
+    -- 1. Hide git branch
+    opts.sections.lualine_b = {}
+
+    -- 2. Hide time
+    opts.sections.lualine_z = {}
+
+    -- 3. Replace LazyVim's default path with the standard full relative path
+    opts.sections.lualine_c[4] = {
+      "filename",
+      path = 1, -- 1 = Relative path
+      shorting_target = 40, -- Shortens path to leave 40 spaces in the window
+    }
+
     return opts
     -- table.insert(opts.sections.lualine_c, { get_project_name })
   end,

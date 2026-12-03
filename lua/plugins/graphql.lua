@@ -24,10 +24,6 @@ return {
         graphql = {
           filetypes = {
             "graphql",
-            "typescript",
-            "typescriptreact",
-            "javascript",
-            "javascriptreact",
           },
         },
       },

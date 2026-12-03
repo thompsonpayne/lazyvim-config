@@ -2,6 +2,9 @@
 return {
   "folke/snacks.nvim",
   opts = {
+    image = {
+      enabled = true,
+    },
     scroll = {
       enabled = false,
     },
@@ -28,6 +31,14 @@ return {
       },
     },
     picker = {
+      matcher = {
+        fuzzy = true,
+        smartcase = true,
+        ignorecase = true,
+        -- Enable frecency tracking and bonuses
+        frecency = true,
+        history_bonus = true,
+      },
       sources = {
         explorer = {
           auto_close = true,

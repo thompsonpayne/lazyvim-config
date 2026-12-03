@@ -1,21 +1,25 @@
-if true then
-  return {}
-end
 return {
-  "sphamba/smear-cursor.nvim",
-  opts = { -- Default  Range
-    -- stiffness = 0.8, -- 0.6      [0, 1]
-    -- trailing_stiffness = 0.6, -- 0.45     [0, 1]
-    -- stiffness_insert_mode = 0.7, -- 0.5      [0, 1]
-    -- trailing_stiffness_insert_mode = 0.7, -- 0.5      [0, 1]
-    -- damping = 0.95, -- 0.85     [0, 1]
-    -- damping_insert_mode = 0.95, -- 0.9      [0, 1]
-    -- distance_stop_animating = 0.5, -- 0.1      > 0
+  {
+    "https://github.com/sphamba/smear-cursor.nvim",
+    config = function()
+      require("smear_cursor").setup({
+        -- enabled = false,
+        cursor_color = "#ffffff",
 
-    -- smooth cursor without smear
-    -- stiffness = 0.5,
-    -- trailing_stiffness = 0.5,
-    -- matrix_pixel_threshold = 0.5,
-    -- time_interval = 7, -- milliseconds
+        never_draw_over_target = true,
+
+        smear_insert_mode = false,
+        min_vertical_distance_smear = 2,
+        min_horizontal_distance_smear = 2,
+
+        time_interval = 8, -- ms
+        stiffness = 0.9,
+        trailing_stiffness = 0.4,
+        damping = 0.99, -- stops bouncing
+
+        anticipation = 0.2,
+        -- distance_stop_animating = 0.6,
+      })
+    end,
   },
 }

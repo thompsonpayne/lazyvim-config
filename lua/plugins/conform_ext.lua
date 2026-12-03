@@ -9,7 +9,7 @@ return {
       formatters_by_ft = {
         ["liquid"] = { "prettierd" },
         -- you might also want to format HTML inside .liquid or other related types:
-        ["html"] = { "prettierd" },
+        -- ["html"] = { "prettierd" },
 
         templ = { "templ" },
 
@@ -17,18 +17,7 @@ return {
         c = { "clang-format" },
         cpp = { "clang-format" },
 
-        -- Add explicit JSON formatting - use jq for pure JSON, prettier for JSONC
-        javascript = { "biome-check" },
-        css = { "biome-check" },
-        typescript = { "biome-check" },
-        javascriptreact = { "biome-check" },
-        typescriptreact = { "biome-check" },
-        json = { "biome-check" },
-        jsonc = { "biome-check" },
-        vue = { "prettierd" },
-        svelte = { "prettierd" },
-
-        java = { "google-java-format" },
+        -- java = { "google-java-format" }, -- disabled: using jdtls with custom eclipse-formatter.xml
       },
       formatters = {
         -- jq for JSON formatting

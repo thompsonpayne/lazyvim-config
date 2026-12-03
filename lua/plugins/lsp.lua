@@ -29,6 +29,19 @@ return {
         border = "rounded",
       })
       opts.servers = opts.servers or {}
+      opts.servers["*"] = opts.servers["*"] or {}
+      opts.servers["*"].keys = opts.servers["*"].keys or {}
+      table.insert(opts.servers["*"].keys, {
+        "<leader>cL",
+        function()
+          if vim.fn.exists(":lsp") == 2 then
+            vim.cmd("lsp restart") -- Nvim 0.12+
+          else
+            vim.cmd("LspRestart") -- Nvim 0.11 and older
+          end
+        end,
+        desc = "LSP Restart",
+      })
     end,
   },
   -- {
