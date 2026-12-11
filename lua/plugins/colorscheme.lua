@@ -1,6 +1,6 @@
 -- Options: "vscode", "kanagawa-dragon", "tokyonight", "ayu-dark"
 -- local default_scheme = "tokyonight-moon"
-local default_scheme = "kanagawa-dragon"
+local default_scheme = "kanagawa-wave"
 -- local default_scheme = "catppuccin-mocha"
 -- local default_scheme = "koda-dark"
 
@@ -8,6 +8,7 @@ return {
   -- lazy.nvim
   {
     "HiPhish/rainbow-delimiters.nvim",
+    enabled = false,
   },
   {
     "kungfusheep/mfd.nvim",
@@ -70,14 +71,14 @@ return {
         theme = {
           all = {
             ui = {
-              bg_gutter = "#131314",
+              -- bg_gutter = "#131314",
             },
           },
         },
       },
       overrides = function(colors)
         return {
-          Normal = { bg = "#131314" },
+          -- Normal = { bg = "#131314" },
           -- NormalFloat = { bg = "#1a1b26" },
           -- WinSeparator = { fg = "#2f3846", bg = "NONE" },
           -- Visual = { bg = "#2f3e76" },

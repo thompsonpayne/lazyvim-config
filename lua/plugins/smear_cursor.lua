@@ -3,7 +3,7 @@ return {
     "https://github.com/sphamba/smear-cursor.nvim",
     config = function()
       require("smear_cursor").setup({
-        -- enabled = false,
+        enabled = false,
         cursor_color = "#ffffff",
 
         never_draw_over_target = true,

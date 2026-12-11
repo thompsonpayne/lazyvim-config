@@ -39,6 +39,16 @@ return {
           args = { "--assume-filename", "$FILENAME" },
           stdin = true,
         },
+
+        -- Let each project's .sqlfluff choose the dialect (postgres, sqlite, ...).
+        -- LazyVim's lang.sql extra otherwise pins --dialect=ansi, which rejects
+        -- valid Postgres/SQLite syntax.
+        sqlfluff = {
+          args = { "format", "-" },
+          condition = function(_, ctx)
+            return vim.fs.find({ ".sqlfluff" }, { path = ctx.dirname, upward = true })[1] ~= nil
+          end,
+        },
       },
     },
   },

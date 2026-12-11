@@ -42,6 +42,20 @@ return {
         end,
         desc = "LSP Restart",
       })
+      -- Postgres Language Server owns SQL; sqls has no DB connection and no
+      -- navigation, so don't start it as well.
+      opts.servers.sqls = { enabled = false }
+    end,
+  },
+  {
+    -- pgls now owns SQL diagnostics; sqlfluff stays as Conform's formatter only.
+    "mfussenegger/nvim-lint",
+    opts = function(_, opts)
+      if opts.linters_by_ft.sql then
+        opts.linters_by_ft.sql = vim.tbl_filter(function(name)
+          return name ~= "sqlfluff"
+        end, opts.linters_by_ft.sql)
+      end
     end,
   },
   -- {
