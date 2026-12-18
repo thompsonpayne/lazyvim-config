@@ -27,3 +27,14 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 4
   end,
 })
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  pattern = "*",
+  callback = function()
+    -- 'Statement' is usually a bright, punchy accent color in most themes.
+    -- Other good options: 'Function', 'Keyword', 'Type', or 'String'.
+    vim.api.nvim_set_hl(0, "MiniFilesTitleFocused", {
+      link = "String",
+    })
+  end,
+})

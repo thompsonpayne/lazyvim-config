@@ -45,7 +45,7 @@ if vim.g.neovide then
   vim.g.neovide_text_gamma = 0.0
   vim.g.neovide_text_contrast = 0.5
   -- 🖋️ Font
-  vim.o.guifont = "JetBrainsMono Nerd Font:h15" -- adjust size as you like
+  vim.o.guifont = "JetBrainsMono Nerd Font:h13" -- adjust size as you like
   -- vim.o.guifont = "Iosevka Nerd Font:h16" -- adjust size as you like
 
   -- 🎯 Cursor
@@ -64,7 +64,7 @@ if vim.g.neovide then
   -- vim.g.neovide_cursor_antialiasing = true
 
   -- ⚡ Performance
-  vim.g.neovide_refresh_rate = 120 -- match your monitor refresh
+  vim.g.neovide_refresh_rate = 165 -- match your monitor refresh
 
   -- 💫 Scroll animation
   -- vim.g.neovide_scroll_animation_length = 0.075

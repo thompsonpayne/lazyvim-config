@@ -5,13 +5,36 @@ vim.api.nvim_set_keymap("i", "jk", "<Esc>", { noremap = false })
 -- reliable plain API mapping
 vim.api.nvim_set_keymap("t", "<Esc>", [[<C-\><C-n>]], { noremap = false })
 
--- Copy relative path using <leader>cp
+-- Copy the current buffer's path (relative to cwd) to the clipboard
 vim.keymap.set("n", "<leader>cp", function()
-  -- ":." forces the path to be relative to Neovim's working directory
-  local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
-  vim.fn.setreg("+", path)
-  vim.notify("Copied relative path: " .. path)
-end, { desc = "Copy relative path" })
+  local path = vim.fn.expand("%:.")
+  if path == "" then
+    vim.notify("Current buffer has no file path", vim.log.levels.WARN)
+    return
+  end
+  vim.fn.setreg(vim.fn.has("clipboard") == 1 and "+" or "*", path)
+  vim.notify("Copied: " .. path, vim.log.levels.INFO)
+end, { desc = "Copy Relative Path" })
+
+-- Copy the selected line range as file path and line number for AI context
+vim.keymap.set("v", "<leader>cy", function()
+  local start_line, end_line = vim.fn.line("v"), vim.fn.line(".")
+  if start_line > end_line then
+    start_line, end_line = end_line, start_line
+  end
+  local path = vim.fn.expand("%:.") or ""
+  if path == "" then
+    path = "[No Name]"
+  end
+  local range = start_line == end_line and tostring(start_line) or (start_line .. "-" .. end_line)
+  local text = string.format("%s:%s", path, range)
+  -- setreg("+") alone does not update the unnamed register, which paste plugins
+  -- read, so set both the system clipboard and the unnamed register.
+  vim.fn.setreg("+", text)
+  vim.fn.setreg('"', text)
+  vim.cmd("normal! \27")
+  vim.notify("Copied " .. text, vim.log.levels.INFO)
+end, { desc = "Copy Selection Line Reference for AI" })
 
 -- Fix 'gf' inside snacks_terminal to handle absolute paths with line:column counts
 vim.api.nvim_create_autocmd("FileType", {
